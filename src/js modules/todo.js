@@ -1,4 +1,4 @@
-class todo{
+export default class todo{
     constructor(title,description,dueDate, priority="normal") {
         this.title = title;
         this.description = description;
