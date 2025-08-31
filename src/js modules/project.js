@@ -5,6 +5,7 @@ export default class Project {
         this.title = title;
         this.description = description;
         this.todos = [];
+        this.id = crypto.randomUUID();
     }
 
     edit({title,description}) {
@@ -12,8 +13,7 @@ export default class Project {
         if(description) this.description=description;
     }
 
-    addTodo(title,description,dueDate,priority) {
-        const todo = new Todo(title,description,dueDate,priority);
+    addTodo(todo) {
         this.todos.push(todo);
     }
 
