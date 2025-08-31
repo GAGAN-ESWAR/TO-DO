@@ -15,6 +15,6 @@ export function renderMain(project) {
         </li>
       `).join("")}
     </ul>
-    <button id="addTodo">+ Add Todo</button>
+    <button id="add-todo">+ Add Todo</button>
   `;
 }

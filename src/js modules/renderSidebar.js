@@ -8,5 +8,5 @@ export function renderSidebar(projects){
     <ul id="projectList">
         ${projects.map(project => `<li data-id= ${project.id} class="projectItem">${project.title}</li>`).join("")}
     </ul>
-    <button id="addProject">+ Add Project</button>`;
+    <button id="add-project">+ Add Project</button>`;
 }
