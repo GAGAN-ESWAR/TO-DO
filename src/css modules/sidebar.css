@@ -49,6 +49,7 @@
 
 #project-list li:hover {
   background: #eee;
+  cursor: pointer;
 }
 
 /* Project actions (edit/delete) */
