@@ -6,7 +6,7 @@ import { getTodayTodos } from "./dateUtils";
 import { getWeekTodos } from "./dateUtils";
 
 export function initSidebarEvents(manager) {
-  const sidebar = document.querySelector("#sidebar");
+  const sidebar = document.querySelector("#aside");
   const projectDialog = document.querySelector("#project-dialog");
   const projectForm = document.querySelector("#project-form");
 
