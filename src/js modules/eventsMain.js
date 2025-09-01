@@ -1,6 +1,7 @@
 // mainEvents.js
 import Todo from "./todo";
 import {renderMain} from "./renderMain";
+import { saveData } from "./storage";
 
 export function initMainEvents(manager) {
   const main = document.querySelector("#main");
@@ -26,6 +27,7 @@ export function initMainEvents(manager) {
     if (e.target.classList.contains("delete")) {
       const todoId = e.target.closest("li").dataset.id;
       project.removeTodo(todoId);
+      saveData(manager);
       renderMain(project);
     }
 
@@ -54,6 +56,7 @@ export function initMainEvents(manager) {
 
       if (todo) {
         todo.toggleComplete();
+        saveData(manager);
         renderMain(project);
       }
     }
@@ -78,6 +81,7 @@ export function initMainEvents(manager) {
       const todo = project.todos.find(t => t.id === editingTodoId);
       if (todo) {
         todo.edit({ title, description: desc, dueDate: due, priority });
+        saveData(manager);
       }
     } else {
       // Create new todo
@@ -88,6 +92,7 @@ export function initMainEvents(manager) {
     }
 
     renderMain(project);
+    saveData(manager);
     todoDialog.close();
     todoForm.reset();
     editingTodoId = null;

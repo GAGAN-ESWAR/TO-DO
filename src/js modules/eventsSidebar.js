@@ -3,6 +3,7 @@ import { renderSidebar } from "./renderSidebar";
 import { renderMain } from "./renderMain";
 import { getTodayTodos, getWeekTodos } from "./dateUtils";
 import { setHighlight } from "./highlightSidebar";
+import { saveData } from "./storage";
 
 export function initSidebarEvents(manager) {
   const sidebar = document.querySelector("#aside");
@@ -28,6 +29,7 @@ export function initSidebarEvents(manager) {
       const wasActive = li.classList.contains("active");
 
       manager.removeProject(projectId);
+      saveData(manager);
       renderSidebar(manager.projects);
 
       if (wasActive) {
@@ -105,11 +107,13 @@ export function initSidebarEvents(manager) {
     if (project) {
       project.title = title;
       project.description = description;
+      saveData(manager);
     }
   } else {
     // Create new project
     const project = new Project(title, description);
     manager.addProject(project);
+    saveData(manager);
   }
 
   renderSidebar(manager.projects);
