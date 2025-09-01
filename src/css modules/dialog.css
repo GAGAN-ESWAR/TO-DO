@@ -1,35 +1,33 @@
-/* Dialog base */
 dialog {
   border: none;
   border-radius: 8px;
   padding: 1.5rem;
   max-width: 400px;
   width: 90%;
-  background: #fff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  background: var(--dialog-bg);
+  color: var(--text-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Ensure it is centered */
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.4); /* dimmed background */
+  background: rgba(0, 0, 0, 0.4);
 }
 
 dialog[open] {
   display: flex;
-  flex-direction: column; /* stack content vertically */
-  align-items: stretch;   /* full width inputs */
+  flex-direction: column;
+  align-items: stretch;
   justify-content: center;
-  margin: auto; /* ensures center */
+  margin: auto;
 }
 
-/* Form inside dialog */
 dialog form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-/* Labels stacked properly */
 dialog label {
   display: flex;
   flex-direction: column;
@@ -38,39 +36,51 @@ dialog label {
   gap: 0.3rem;
 }
 
-/* Inputs */
 dialog input,
 dialog textarea,
 dialog select {
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
+  background: var(--bg-color);
+  color: var(--text-color);
 }
 
-textarea {
-  resize: none; 
-  overflow: auto; /* show scrollbar if content overflows */
-  max-height: 150px; /* optional: keep from growing too tall */
+dialog textarea {
+  resize: none;
+  overflow: auto;
+  max-height: 150px;
 }
 
-/* Buttons row */
 dialog menu {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  padding: 0;
-  margin: 0;
 }
 
 dialog button {
   border: none;
-  background: #3f51b5;
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
 }
 
+dialog button:hover {
+  background: var(--button-hover);
+}
+
 dialog button[value="cancel"] {
   background: #aaa;
+}
+
+/* Calendar icon styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0); /* default: keep normal in light mode */
+}
+
+/* Make it white in dark mode */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
 }

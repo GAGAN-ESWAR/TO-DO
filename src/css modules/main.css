@@ -1,11 +1,13 @@
 #main {
   grid-column: 2/5;
   padding: 1rem;
-  background: #fff;
+  background: var(--main-bg);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
 }
 
-#main h1{
-    margin-bottom: 1rem;
+#main h1 {
+  margin-bottom: 1rem;
 }
 
 #main li {
@@ -15,12 +17,12 @@
   gap: 1rem;
   margin-bottom: 0.5rem;
   padding: 0.5rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
 }
 
 #main .todo-title.completed {
   text-decoration: line-through;
-  color: #999; /* optional: faded text for completed todos */
+  color: var(--muted-text);
 }
 
 #main .todo-left {
@@ -32,7 +34,7 @@
 #main .todo-date {
   margin-left: auto;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--muted-text);
   white-space: nowrap;
 }
 
@@ -42,18 +44,18 @@
 }
 
 #main button {
-  all: unset;         /* removes all default browser styles */
+  all: unset;
   cursor: pointer;
   padding: 0.3rem 0.6rem;
   border-radius: 4px;
-  background: #3f51b5;
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   font-size: 0.9rem;
   text-align: center;
 }
 
 #main button:hover {
-  background: #303f9f;
+  background: var(--button-hover);
 }
 
 #main .todo-actions button {
@@ -61,11 +63,19 @@
   color: #333;
 }
 
+[data-theme="dark"] #main .todo-actions button {
+  background: #444;
+  color: #eee;
+}
+
 #main .todo-actions button:hover {
   background: #bdbdbd;
 }
 
-/* Priority borders */
+[data-theme="dark"] #main .todo-actions button:hover {
+  background: #666;
+}
+
 li.priority-low {
   border-left: 4px solid green;
   padding-left: 0.5rem;
