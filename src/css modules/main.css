@@ -1,0 +1,77 @@
+#main {
+  grid-column: 2/5;
+  padding: 1rem;
+  background: #fff;
+}
+
+#main h1{
+    margin-bottom: 1rem;
+}
+
+#main li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+#main .todo-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#main .todo-date {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: #555;
+  white-space: nowrap;
+}
+
+#main .todo-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+#main button {
+  all: unset;         /* removes all default browser styles */
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  background: #3f51b5;
+  color: white;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+#main button:hover {
+  background: #303f9f;
+}
+
+#main .todo-actions button {
+  background: #e0e0e0;
+  color: #333;
+}
+
+#main .todo-actions button:hover {
+  background: #bdbdbd;
+}
+
+/* Priority borders */
+li.priority-low {
+  border-left: 4px solid green;
+  padding-left: 0.5rem;
+}
+
+li.priority-normal {
+  border-left: 4px solid orange;
+  padding-left: 0.5rem;
+}
+
+li.priority-high {
+  border-left: 4px solid red;
+  padding-left: 0.5rem;
+}
