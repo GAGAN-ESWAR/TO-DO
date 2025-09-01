@@ -1,4 +1,4 @@
-class ProjectManager {
+export default class ProjectManager {
     constructor() {
         this.projects = [];
     }
