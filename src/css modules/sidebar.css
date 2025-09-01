@@ -47,6 +47,14 @@
   border-radius: 4px;
 }
 
+/* Selected project */
+#project-list li.selected {
+  background: #c3caf7;       /* same light indigo highlight */
+  color: #3f51b5;            /* theme color */
+  font-weight: bold;
+  border-left: 4px solid #3f51b5;
+}
+
 #project-list li:hover {
   background: #eee;
   cursor: pointer;
