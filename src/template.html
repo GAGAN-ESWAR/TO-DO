@@ -13,5 +13,55 @@
         <aside id="aside"></aside>
         <main id="main"></main>
     </div>
+
+     <!-- Todo dialog -->
+    <dialog id="todo-dialog">
+        <form method="dialog" id="todo-form">
+            <h2>New Todo</h2>
+            <label>
+                Title:
+                <input type="text" id="todo-title" required>
+            </label>
+            <label>
+                Description:
+                <textarea id="todo-desc"></textarea>
+            </label>
+            <label>
+                Due Date:
+                <input type="date" id="todo-due" required>
+            </label>
+            <label>
+                Priority:
+                <select id="todo-priority">
+                    <option value="low">Low</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="high">High</option>
+                </select>
+            </label>
+            <menu>
+                <button value="cancel">Cancel</button>
+                <button value="submit">Add</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <!-- Project dialog -->
+    <dialog id="project-dialog">
+        <form method="dialog" id="project-form">
+            <h2>New Project</h2>
+            <label>
+                Title:
+                <input type="text" id="project-title" required>
+            </label>
+            <label>
+                Description:
+                <textarea id="project-desc"></textarea>
+            </label>
+            <menu>
+                <button value="cancel">Cancel</button>
+                <button value="submit">Add</button>
+            </menu>
+        </form>
+    </dialog>
 </body>
 </html>
