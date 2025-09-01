@@ -5,7 +5,8 @@ import { renderMain } from "./js modules/renderMain";
 import { renderSidebar } from "./js modules/renderSidebar";
 import { initMainEvents } from "./js modules/eventsMain";
 import { initSidebarEvents } from "./js modules/eventsSidebar";
-import { loadData } from "./js modules/storage";   // 🔹 to load saved data
+import { loadData } from "./js modules/storage";
+import { initThemeToggle } from "./js modules/theme";
 import "./styles.css";
 import "./css modules/dialog.css"
 
@@ -51,3 +52,4 @@ if (inbox) renderMain(inbox);
 // 🔹 Initialize events
 initSidebarEvents(manager);
 initMainEvents(manager);
+initThemeToggle();
