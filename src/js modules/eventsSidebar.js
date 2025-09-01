@@ -2,6 +2,7 @@ import Project from "./project";
 import { renderSidebar } from "./renderSidebar";
 import { renderMain } from "./renderMain";
 import { getTodayTodos, getWeekTodos } from "./dateUtils";
+import { setHighlight } from "./highlight";
 
 export function initSidebarEvents(manager) {
   const sidebar = document.querySelector("#aside");
@@ -10,11 +11,10 @@ export function initSidebarEvents(manager) {
 
   let editingProjectId = null;
 
-  // Handle clicks in sidebar
   sidebar.addEventListener("click", (e) => {
     const target = e.target;
 
-    // Add Project button
+    // Add Project
     if (target.id === "add-project") {
       projectDialog.showModal();
       editingProjectId = null;
@@ -25,8 +25,19 @@ export function initSidebarEvents(manager) {
     if (target.classList.contains("delete-project")) {
       const li = target.closest("li");
       const projectId = li.dataset.id;
+      const wasActive = li.classList.contains("active");
+
       manager.removeProject(projectId);
       renderSidebar(manager.projects);
+
+      if (wasActive) {
+        const inbox = manager.projects.find((p) => p.title === "Inbox");
+        if (inbox) {
+          const inboxBtn = document.querySelector("#inbox");
+          setHighlight(inboxBtn);
+          renderMain(inbox);
+        }
+      }
       return;
     }
 
@@ -36,7 +47,6 @@ export function initSidebarEvents(manager) {
       const projectId = li.dataset.id;
       const project = manager.projects.find((p) => p.id === projectId);
       if (project) {
-        // Pre-fill dialog
         document.querySelector("#project-title").value = project.title;
         document.querySelector("#project-desc").value = project.description || "";
         projectDialog.showModal();
@@ -46,31 +56,24 @@ export function initSidebarEvents(manager) {
     }
 
     // Built-in views
-    if (target.id === "inbox") {
-      const inbox = manager.projects.find((p) => p.title === "Inbox");
-      if (inbox) renderMain(inbox);
-      return;
-    }
-    if (target.id === "today") {
-      const todayTodos = getTodayTodos(manager.projects);
-      renderMain({ title: "Today", todos: todayTodos });
-      return;
-    }
-    if (target.id === "this-week") {
-      const weekTodos = getWeekTodos(manager.projects);
-      renderMain({ title: "This Week", todos: weekTodos });
+    if (target.id === "inbox" || target.id === "today" || target.id === "this-week") {
+      setHighlight(target);
+
+      if (target.id === "inbox") {
+        const inbox = manager.projects.find((p) => p.title === "Inbox");
+        if (inbox) renderMain(inbox);
+      } else if (target.id === "today") {
+        renderMain({ title: "Today", todos: getTodayTodos(manager.projects) });
+      } else if (target.id === "this-week") {
+        renderMain({ title: "This Week", todos: getWeekTodos(manager.projects) });
+      }
       return;
     }
 
     // Select project
     if (target.classList.contains("project-title")) {
       const li = target.closest("li");
-
-      // Remove old selected
-      document.querySelectorAll("#project-list li").forEach(el => el.classList.remove("selected"));
-
-      // Set new selected
-      li.classList.add("selected");
+      setHighlight(li);
 
       const projectId = li.dataset.id;
       const project = manager.projects.find((p) => p.id === projectId);
@@ -87,14 +90,12 @@ export function initSidebarEvents(manager) {
     if (!title) return;
 
     if (editingProjectId) {
-      // Update existing project
       const project = manager.projects.find((p) => p.id === editingProjectId);
       if (project) {
         project.title = title;
         project.description = description;
       }
     } else {
-      // Create new project
       const project = new Project(title, description);
       manager.addProject(project);
     }
