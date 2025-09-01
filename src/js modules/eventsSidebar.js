@@ -65,6 +65,13 @@ export function initSidebarEvents(manager) {
     // Select project
     if (target.classList.contains("project-title")) {
       const li = target.closest("li");
+
+      // Remove old selected
+      document.querySelectorAll("#project-list li").forEach(el => el.classList.remove("selected"));
+
+      // Set new selected
+      li.classList.add("selected");
+
       const projectId = li.dataset.id;
       const project = manager.projects.find((p) => p.id === projectId);
       if (project) renderMain(project);
