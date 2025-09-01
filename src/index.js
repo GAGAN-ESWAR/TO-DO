@@ -4,6 +4,8 @@ import { renderMain } from "./js modules/renderMain";
 import { renderSidebar } from "./js modules/renderSidebar";
 import { initMainEvents } from "./js modules/eventsMain";
 import { initSidebarEvents } from "./js modules/eventsSidebar";
+import "./styles.css";
+import "./css modules/dialog.css"
 
 const manager = new ProjectManager();
 
