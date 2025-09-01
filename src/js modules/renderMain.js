@@ -25,6 +25,7 @@ export function renderMain(project) {
         )
         .join("")}
     </ul>
-    <button id="add-todo">+ Add Todo</button>
+    <button id="add-todo" ${project.id ? "" : "style='display:none'"}>+ Add Todo</button>
+
   `;
 }
