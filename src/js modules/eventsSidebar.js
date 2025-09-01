@@ -71,8 +71,12 @@ export function initSidebarEvents(manager) {
     }
 
     // Select project
-    if (target.classList.contains("project-title")) {
+    if (target.closest("li")?.classList.contains("project-item")) {
       const li = target.closest("li");
+      
+      // Skip clicks on edit/delete buttons
+      if (target.classList.contains("edit-project") || target.classList.contains("delete-project")) return;
+
       setHighlight(li);
 
       const projectId = li.dataset.id;
