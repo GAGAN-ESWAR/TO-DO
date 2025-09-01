@@ -2,8 +2,8 @@
 import Project from "./project";
 import {renderSidebar} from "./renderSidebar";
 import {renderMain} from "./renderMain";
-import { getTodayTodos } from "./js modules/dateUtils";
-import { getWeekTodos } from "./js modules/dateUtils";
+import { getTodayTodos } from "./dateUtils";
+import { getWeekTodos } from "./dateUtils";
 
 export function initSidebarEvents(manager) {
   const sidebar = document.querySelector("#sidebar");
