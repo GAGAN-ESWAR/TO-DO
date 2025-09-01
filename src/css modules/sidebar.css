@@ -26,14 +26,6 @@
   background: #d0d0d0;
 }
 
-/* Active button (highlighted) */
-.nav-item.active {
-  background: #c3caf7;       /* light indigo */
-  color: #3f51b5;            /* main theme color */
-  font-weight: bold;
-  border-left: 4px solid #3f51b5;
-}
-
 /* Projects list */
 #aside h3{
     margin-top: 1rem;
@@ -47,17 +39,17 @@
   border-radius: 4px;
 }
 
-/* Selected project */
-#project-list li.selected {
-  background: #c3caf7;       /* same light indigo highlight */
-  color: #3f51b5;            /* theme color */
-  font-weight: bold;
-  border-left: 4px solid #3f51b5;
-}
-
 #project-list li:hover {
   background: #eee;
   cursor: pointer;
+}
+
+/* Active state for both nav buttons and project items */
+#aside .active {
+  background: #c3caf7;       /* light indigo */
+  color: #3f51b5;            /* theme color */
+  font-weight: bold;
+  border-left: 4px solid #3f51b5;
 }
 
 /* Project actions (edit/delete) */
