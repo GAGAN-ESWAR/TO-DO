@@ -82,27 +82,34 @@ export function initSidebarEvents(manager) {
   });
 
   // Handle new/edit project form submit
-  projectForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.querySelector("#project-title").value.trim();
-    const description = document.querySelector("#project-desc").value.trim();
-
-    if (!title) return;
-
-    if (editingProjectId) {
-      const project = manager.projects.find((p) => p.id === editingProjectId);
-      if (project) {
-        project.title = title;
-        project.description = description;
-      }
-    } else {
-      const project = new Project(title, description);
-      manager.addProject(project);
-    }
-
-    renderSidebar(manager.projects);
-    projectDialog.close();
+  projectDialog.addEventListener("close", () => {
+  if (projectDialog.returnValue !== "submit") {
+    // User cancelled -> do nothing
     projectForm.reset();
     editingProjectId = null;
-  });
+    return;
+  }
+
+  const title = document.querySelector("#project-title").value.trim();
+  const description = document.querySelector("#project-desc").value.trim();
+
+  if (!title) return;
+
+  if (editingProjectId) {
+    // Update existing project
+    const project = manager.projects.find((p) => p.id === editingProjectId);
+    if (project) {
+      project.title = title;
+      project.description = description;
+    }
+  } else {
+    // Create new project
+    const project = new Project(title, description);
+    manager.addProject(project);
+  }
+
+  renderSidebar(manager.projects);
+  projectForm.reset();
+  editingProjectId = null;
+});
 }
