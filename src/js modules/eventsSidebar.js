@@ -2,7 +2,7 @@ import Project from "./project";
 import { renderSidebar } from "./renderSidebar";
 import { renderMain } from "./renderMain";
 import { getTodayTodos, getWeekTodos } from "./dateUtils";
-import { setHighlight } from "./highlight";
+import { setHighlight } from "./highlightSidebar";
 
 export function initSidebarEvents(manager) {
   const sidebar = document.querySelector("#aside");
